@@ -1,6 +1,6 @@
-Here is the updated portfolio! I have completely removed the scroll button (the mouse icon) from the bottom of the home section. 
+To make EcoBazaar look exactly like an online shopping website, I have updated the image to a sleek laptop screen displaying an e-commerce shopping cart interface with groceries. This perfectly represents a web-based shopping platform!
 
-### Updated Portfolio Code (`index.html`)
+Here is your updated `index.html` code with the new e-commerce website image for EcoBazaar:
 
 ```html
 <!DOCTYPE html>
@@ -61,7 +61,7 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-color);
             z-index: 1000;
@@ -76,6 +76,14 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             font-size: 1.5rem;
             font-weight: 700;
             letter-spacing: -1px;
+            border: 1px solid var(--text-color);
+            padding: 0.2rem 0.6rem;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
         }
 
         .nav-links {
@@ -85,14 +93,32 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
         }
 
         .nav-links a {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
+        .nav-btn {
+            border: 1px solid var(--muted-color);
+            padding: 0.5rem 1.2rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 4px;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--text-color);
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
         /* Layout */
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 6rem 5%;
         }
@@ -122,29 +148,55 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             background-color: var(--text-color);
         }
 
-        /* Hero Section */
+        /* Hero Section Enhancements */
         #hero {
             padding-top: 0;
             text-align: center;
             justify-content: center;
             position: relative;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-            background-size: 30px 30px;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        #hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
         }
 
         .hero-content {
             max-width: 800px;
             margin: 0 auto;
+            transform-style: preserve-3d;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -20%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 70%);
+            z-index: 1;
+            pointer-events: none;
         }
 
         .hero-image {
             width: 250px;
             height: 250px;
-            margin: 0 auto 2rem;
+            margin: 0 auto 2.5rem;
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
+            animation: float 6s ease-in-out infinite;
         }
 
         .hero-image::before {
@@ -174,11 +226,21 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             object-fit: contain; 
             padding: 20px; 
             mix-blend-mode: multiply; 
-            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.15));
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.05); 
             border: 2px solid var(--text-color);
             position: relative;
             z-index: 2;
             background-color: var(--bg-color);
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        .hero-label {
+            font-family: 'Space Grotesk', sans-serif; 
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            letter-spacing: 6px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
         }
 
         .hero-content h1 {
@@ -189,15 +251,22 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
         }
 
         .hero-content h2 {
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             font-weight: 400;
             color: var(--text-color);
-            margin-bottom: 2rem;
+            margin-bottom: 0.5rem;
             text-transform: uppercase;
-            letter-spacing: 4px;
+            letter-spacing: 2px;
         }
 
-        .hero-content p {
+        .hero-subtext {
+            font-size: 0.9rem;
+            color: var(--muted-color);
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content p.hero-desc {
             max-width: 600px;
             margin: 0 auto 2.5rem;
             font-size: 1.1rem;
@@ -222,18 +291,6 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             background: transparent;
             color: var(--text-color);
             font-family: 'Inter', sans-serif;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-primary {
-            background-color: var(--text-color);
-            color: var(--bg-color);
-        }
-
-        .btn-primary:hover {
-            background-color: transparent;
-            color: var(--text-color);
         }
 
         .btn-outline:hover {
@@ -246,41 +303,78 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             to { transform: rotate(360deg); }
         }
 
-        /* Grid Layouts */
-        .cards-grid {
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 3D Tilt Grid Setup */
+        .grid-3-col, .cards-grid, .skills-grid {
             display: grid;
+            perspective: 1000px;
+        }
+
+        .grid-3-col {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .cards-grid {
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
 
-        .card {
+        /* 3D Card Styling */
+        .card, .exp-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 2rem;
-            margin-bottom: 1.5rem;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            transform-style: preserve-3d;
+            transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, border-color 0.3s ease;
+            will-change: transform;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
+        .card:hover, .exp-card:hover {
             border-color: var(--text-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
         }
 
-        .card h3 {
+        .card h3, .exp-card h3 {
             font-size: 1.2rem;
             margin-bottom: 0.5rem;
+            transform: translateZ(30px);
         }
 
-        .card .date {
-            font-size: 0.85rem;
+        .card .date, .exp-card .date {
+            font-size: 0.8rem;
             color: var(--muted-color);
             margin-bottom: 1rem;
             display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform: translateZ(20px);
+        }
+
+        .card p, .exp-card p {
+            font-size: 1rem;
+            color: #d0d0d0;
+            transform: translateZ(15px);
+        }
+
+        .score {
+            color: var(--text-color);
+            margin-top: auto;
+            padding-top: 1.5rem;
+            font-weight: 600;
+            border-top: 1px solid var(--border-color);
+            transform: translateZ(25px);
         }
 
         /* Skills */
         .skills-grid {
-            display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
         }
@@ -305,6 +399,7 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             font-size: 0.85rem;
             border-radius: 20px;
             transition: all 0.3s ease;
+            transform: translateZ(10px);
         }
 
         .tag:hover {
@@ -312,26 +407,33 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             color: var(--bg-color);
         }
 
-        /* Projects - Grid Layout */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
+        /* Projects Specifics */
+        .project-card {
+            padding: 0;
+            overflow: hidden;
         }
 
-        .project-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 2.5rem;
-            margin-bottom: 0;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+        .project-image {
+            width: 100%;
+            height: 220px; 
+            object-fit: cover;
+            object-position: top; 
+            border-bottom: 1px solid var(--border-color);
+            transition: transform 0.4s ease, filter 0.4s ease;
+            filter: grayscale(100%);
+            transform: translateZ(20px);
+        }
+
+        .card:hover .project-image {
+            transform: scale(1.05) translateZ(20px);
+            filter: grayscale(0%);
+        }
+
+        .project-content {
+            padding: 2rem;
             display: flex;
             flex-direction: column;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--text-color);
+            flex-grow: 1;
         }
 
         .project-card h3 {
@@ -343,6 +445,7 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             font-size: 0.9rem;
             color: var(--muted-color);
             margin-bottom: 1.5rem;
+            transform: translateZ(10px);
         }
 
         .project-card ul {
@@ -357,25 +460,30 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             margin-bottom: 0.8rem;
             color: #d0d0d0;
             font-size: 0.95rem;
+            transform: translateZ(15px);
         }
 
         .project-card ul li::before {
-            content: '>';
+            content: '▹';
             position: absolute;
             left: 0;
             color: var(--text-color);
-            font-family: 'Space Grotesk', sans-serif;
         }
 
         .project-links {
             display: flex;
             gap: 1rem;
             margin-top: auto;
+            transform: translateZ(30px);
         }
 
         .project-links .btn {
             padding: 0.5rem 1.2rem;
             font-size: 0.75rem;
+        }
+
+        .exp-card {
+            margin-bottom: 1.5rem;
         }
 
         /* Contact Section */
@@ -399,34 +507,36 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
+            perspective: 1000px;
         }
 
         .contact-item {
             border: 1px solid var(--border-color);
-            padding: 2rem;
-            transition: all 0.3s ease;
+            padding: 2.5rem 1rem;
+            transition: all 0.2s ease-out;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            transform-style: preserve-3d;
         }
 
         .contact-item:hover {
             border-color: var(--text-color);
-            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
         }
 
-        /* Contact Icons */
         .contact-item i {
             font-size: 2rem;
             margin-bottom: 1rem;
             color: var(--text-color);
             transition: transform 0.3s ease;
+            transform: translateZ(20px);
         }
 
         .contact-item:hover i {
-            transform: scale(1.15); /* Pop effect on hover */
+            transform: scale(1.15) translateZ(40px);
         }
 
         .contact-item span {
@@ -436,6 +546,7 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             text-transform: uppercase;
             margin-bottom: 0.5rem;
             letter-spacing: 1px;
+            transform: translateZ(10px);
         }
 
         /* Footer */
@@ -459,17 +570,20 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
         }
 
         /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links { 
-                gap: 1rem;
-                flex-wrap: wrap;
-                justify-content: flex-end;
+        @media (max-width: 992px) {
+            .grid-3-col {
+                grid-template-columns: 1fr;
             }
-            .nav-links a { font-size: 0.75rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } 
+            .nav-container { gap: 1rem; }
             
             .hero-content h1 { font-size: 3rem; }
-            .hero-content h2 { font-size: 1rem; letter-spacing: 2px; }
+            .hero-content h2 { font-size: 1.2rem; letter-spacing: 1px; }
             .hero-image { width: 200px; height: 200px; }
+            .hero-glow { width: 300px; height: 300px; }
             
             .section-title { font-size: 1.8rem; }
         }
@@ -480,31 +594,37 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
     <!-- Navbar -->
     <nav>
         <div class="logo">HV.</div>
-        <ul class="nav-links">
-            <li><a href="#hero">Home</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#certifications">Certs</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#certifications">Certs</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+            </ul>
+            <a href="#contact" class="nav-btn">Get in Touch</a>
+        </div>
     </nav>
 
     <!-- Hero / About -->
     <section id="hero">
+        <!-- 3D Canvas Background -->
+        <canvas id="hero-bg"></canvas>
+        <div class="hero-glow"></div>
         <div class="container">
             <div class="hero-content">
                 <div class="hero-image reveal">
                     <img src="https://z-cdn-media.chatglm.cn/files/3425abba-940c-48f7-991c-a1c6ce44bb91.png?auth_key=1887374684-a1517c175a5c4955b40e6ebb879cd767-0-bcf6fcde89cb0f449da9ec2600fb3cbb" alt="Hariharan V">
                 </div>
+                <p class="hero-label reveal">PORTFOLIO</p>
                 <h1 class="reveal">Hariharan V</h1>
-                <h2 class="reveal">AI & Data Science Enthusiast</h2>
-                <p class="reveal">Aspiring Software Engineer with a strong foundation in Java, Object-Oriented Programming, SQL, and web development. Passionate about designing efficient, scalable software solutions and solving real-world problems through technology.</p>
+                <h2 class="reveal">Aspiring Software Engineer</h2>
+                <p class="hero-subtext reveal">AI & Data Science Enthusiast</p>
+                <p class="hero-desc reveal">Aspiring Software Engineer with a strong foundation in Java, Object-Oriented Programming, SQL, and web development. Passionate about designing efficient, scalable software solutions and solving real-world problems through technology.</p>
                 <div class="hero-btns reveal">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#projects" class="btn btn-outline">View Projects</a>
                     <a href="#skills" class="btn btn-outline">Explore Skills</a>
-                    <a href="https://drive.google.com/file/d/1-QdbMBbz1T8g_lAFVaugcPt3fekfiCew/view?usp=drive_link" target="_blank" class="btn btn-outline">Download Resume</a>
                 </div>
             </div>
         </div>
@@ -514,24 +634,24 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
     <section id="education">
         <div class="container">
             <h2 class="section-title reveal">Education</h2>
-            <div class="cards-grid">
-                <div class="card reveal">
-                    <span class="date">2023–2027</span>
+            <div class="grid-3-col">
+                <div class="card reveal tilt-card">
+                    <span class="date">2023 – 2027</span>
                     <h3>B.Tech – AI & Data Science</h3>
                     <p>V.S.B Engineering College, Karur</p>
-                    <p style="color: var(--text-color); margin-top: 0.5rem;">CGPA: 8.62</p>
+                    <p class="score">CGPA: 8.62</p>
                 </div>
-                <div class="card reveal">
+                <div class="card reveal tilt-card">
                     <span class="date">2022</span>
                     <h3>HSC</h3>
                     <p>Royal Matric Hr Sec School, Mayiladuthurai</p>
-                    <p style="color: var(--text-color); margin-top: 0.5rem;">83.5%</p>
+                    <p class="score">Score: 83.5%</p>
                 </div>
-                <div class="card reveal">
+                <div class="card reveal tilt-card">
                     <span class="date">2020</span>
                     <h3>SSLC</h3>
                     <p>Royal Matric Hr Sec School, Mayiladuthurai</p>
-                    <p style="color: var(--text-color); margin-top: 0.5rem;">78.4%</p>
+                    <p class="score">Score: 78.4%</p>
                 </div>
             </div>
         </div>
@@ -541,23 +661,24 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
     <section id="certifications">
         <div class="container">
             <h2 class="section-title reveal">Certifications</h2>
-            <div class="cards-grid">
-                <div class="card reveal">
+            <div class="grid-3-col">
+                <div class="card reveal tilt-card">
                     <span class="date">Certification</span>
                     <h3>Programming in Java</h3>
                     <p>NPTEL (IIT Kharagpur)</p>
-                    <p style="color: var(--text-color); margin-top: 0.5rem;">Score: 92%</p>
+                    <p class="score">Score: 92%</p>
                 </div>
-                <div class="card reveal">
+                <div class="card reveal tilt-card">
                     <span class="date">Certification (Gold)</span>
-                    <h3>Intro to IoT & Digital Transformation</h3>
+                    <h3>IoT & Digital Transformation</h3>
                     <p>NASSCOM</p>
-                    <p style="color: var(--text-color); margin-top: 0.5rem;">Score: 91%</p>
+                    <p class="score">Score: 91%</p>
                 </div>
-                <div class="card reveal">
+                <div class="card reveal tilt-card">
                     <span class="date">Certification</span>
                     <h3>Java Foundation</h3>
                     <p>Infosys Springboard</p>
+                    <p class="score">Completed</p>
                 </div>
             </div>
         </div>
@@ -566,7 +687,7 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
     <!-- Skills -->
     <section id="skills">
         <div class="container">
-            <h2 class="section-title reveal">Technical Arsenal</h2>
+            <h2 class="section-title reveal">Skills and Technology</h2>
             <div class="skills-grid">
                 <div class="skill-category reveal">
                     <h3>Technical Skills</h3>
@@ -598,7 +719,7 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
                     </div>
                 </div>
                 <div class="skill-category reveal">
-                    <h3>Languages</h3>
+                    <h3>Languages Known</h3>
                     <div class="skill-tags">
                         <span class="tag">English</span>
                         <span class="tag">Tamil</span>
@@ -608,46 +729,63 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
         </div>
     </section>
 
-    <!-- Projects - Grid Layout -->
+    <!-- Projects Section -->
     <section id="projects">
         <div class="container">
             <h2 class="section-title reveal">Featured Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card reveal">
-                    <h3>PhishGuard AI</h3>
-                    <p class="subtitle">Advanced Phishing Detection System</p>
-                    <ul>
-                        <li>Developed an advanced AI-driven system to detect and prevent phishing attacks by analyzing URLs, email content, and website structures in real-time.</li>
-                        <li>Implemented machine learning algorithms in Python to classify malicious links with high accuracy, exposing an API for seamless integration into web browsers or extensions.</li>
-                    </ul>
-                    <div class="project-links">
-                        <a href="https://github.com/hariharan1032005-rgb/phishguard-ai" target="_blank" class="btn btn-outline">View Code</a>
+            <div class="cards-grid">
+                
+                <!-- Project 1: PhishGuard AI -->
+                <div class="card project-card reveal tilt-card">
+                    <img src="https://z-cdn-media.chatglm.cn/files/d68233f8-7f24-48c7-b5c5-a9115dc6dc24.jpg?auth_key=1887476723-5966629ce5b64ec7b279330276a9000a-0-75c96a118fbc829323a5a693950d8f8b" alt="PhishGuard AI Threat Scanner Interface" class="project-image">
+                    <div class="project-content">
+                        <span class="date">AI / Machine Learning</span>
+                        <h3>PhishGuard AI</h3>
+                        <p class="subtitle">Advanced Phishing Detection System</p>
+                        <ul>
+                            <li>Developed an AI-driven system to detect and prevent phishing attacks by analyzing URLs and email content in real-time.</li>
+                            <li>Implemented ML algorithms in Python to classify malicious links with high accuracy.</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/hariharan1032005-rgb/phishguard-ai" target="_blank" class="btn btn-outline">View Code</a>
+                        </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal">
-                    <h3>EcoBazaar</h3>
-                    <p class="subtitle">Carbon Footprint Aware Shopping Assistant</p>
-                    <ul>
-                        <li>Built a full-stack shopping assistant in Java, HTML, and CSS that scores products by carbon footprint and surfaces greener alternatives in real time.</li>
-                        <li>Designed the scoring engine using OOP principles to rank product alternatives by manufacturing, packaging, and transport data.</li>
-                    </ul>
-                    <div class="project-links">
-                        <a href="https://github.com/hariharan1032005-rgb/Ecobazaar" target="_blank" class="btn btn-outline">View Code</a>
+                <!-- Project 2: EcoBazaar -->
+                <div class="card project-card reveal tilt-card">
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=600&auto=format&fit=crop" alt="E-commerce Shopping Cart Website Interface" class="project-image">
+                    <div class="project-content">
+                        <span class="date">Full-Stack / Java</span>
+                        <h3>EcoBazaar</h3>
+                        <p class="subtitle">Carbon Footprint Aware Shopping Assistant</p>
+                        <ul>
+                            <li>Built a full-stack shopping assistant in Java, HTML, and CSS that scores products by carbon footprint.</li>
+                            <li>Designed the scoring engine using OOP principles to rank products by manufacturing and transport data.</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/hariharan1032005-rgb/Ecobazaar" target="_blank" class="btn btn-outline">View Code</a>
+                        </div>
                     </div>
                 </div>
 
-                <div class="project-card reveal">
-                    <h3>FoodBridge AI</h3>
-                    <p class="subtitle">Multi-Agent Intelligent Food Waste Redistribution Platform</p>
-                    <ul>
-                        <li>Built FoodBridge AI, a multi-agent platform that connects food donors (restaurants, events, households) with NGOs and shelters to reduce food wastage in real time.</li>
-                        <li>Designed autonomous AI agents for donor-receiver matching and exposed RESTful APIs powering a responsive front-end.</li>
-                    </ul>
-                    <div class="project-links">
-                        <a href="https://github.com/hariharan1032005-rgb/foodbridge-ai" target="_blank" class="btn btn-outline">View Code</a>
+                <!-- Project 3: FoodBridge AI -->
+                <div class="card project-card reveal tilt-card">
+                    <img src="https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?q=80&w=600&auto=format&fit=crop" alt="Packed Grocery Bags for Food Donation" class="project-image">
+                    <div class="project-content">
+                        <span class="date">AI / Multi-Agent System</span>
+                        <h3>FoodBridge AI</h3>
+                        <p class="subtitle">Food Waste Redistribution Platform</p>
+                        <ul>
+                            <li>Built a multi-agent platform connecting food donors with NGOs to reduce food wastage in real time.</li>
+                            <li>Designed autonomous AI agents for donor-receiver matching and exposed RESTful APIs.</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/hariharan1032005-rgb/foodbridge-ai" target="_blank" class="btn btn-outline">View Code</a>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
@@ -657,27 +795,27 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
         <div class="container">
             <h2 class="section-title reveal">Internships</h2>
             
-            <div class="card reveal">
+            <div class="exp-card reveal tilt-card">
                 <span class="date">Dec 2025 – Feb 2026</span>
                 <h3>Infosys Springboard Virtual Internship 6.0</h3>
                 <ul style="list-style: none; margin-top: 1rem;">
                     <li style="position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; color: #d0d0d0;">
-                        <span style="position: absolute; left: 0; color: var(--text-color);">></span>
+                        <span style="position: absolute; left: 0; color: var(--text-color);">▹</span>
                         Built EcoBazaar, a carbon footprint-aware shopping assistant, using OOPs, HTML, and CSS as the primary internship deliverable.
                     </li>
                     <li style="position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; color: #d0d0d0;">
-                        <span style="position: absolute; left: 0; color: var(--text-color);">></span>
+                        <span style="position: absolute; left: 0; color: var(--text-color);">▹</span>
                         Received an award certificate for excellent performance and technical contribution during the internship.
                     </li>
                 </ul>
             </div>
 
-            <div class="card reveal">
+            <div class="exp-card reveal tilt-card">
                 <span class="date">May 2024 – June 2024</span>
                 <h3>Web Development Intern – Appin Technology, Coimbatore</h3>
                 <ul style="list-style: none; margin-top: 1rem;">
                     <li style="position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; color: #d0d0d0;">
-                        <span style="position: absolute; left: 0; color: var(--text-color);">></span>
+                        <span style="position: absolute; left: 0; color: var(--text-color);">▹</span>
                         Designed and developed responsive web pages using HTML and CSS, focusing on clean UI/UX and cross-browser compatibility.
                     </li>
                 </ul>
@@ -692,26 +830,22 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
             <p class="reveal contact-intro">Interested in collaboration or have an opportunity? Feel free to reach out through any of the channels below.</p>
             
             <div class="contact-info">
-                <!-- LinkedIn -->
-                <a href="https://linkedin.com/in/hari103" target="_blank" class="contact-item reveal">
+                <a href="https://linkedin.com/in/hari103" target="_blank" class="contact-item reveal tilt-card">
                     <i class="fab fa-linkedin"></i>
                     <span>LinkedIn</span>
                     linkedin.com/in/hari103
                 </a>
-                <!-- GitHub -->
-                <a href="https://github.com/hariharan1032005-rgb" target="_blank" class="contact-item reveal">
+                <a href="https://github.com/hariharan1032005-rgb" target="_blank" class="contact-item reveal tilt-card">
                     <i class="fab fa-github"></i>
                     <span>GitHub</span>
                     hariharan1032005-rgb
                 </a>
-                <!-- Email -->
-                <a href="mailto:harivsb103@gmail.com" class="contact-item reveal">
+                <a href="mailto:harivsb103@gmail.com" class="contact-item reveal tilt-card">
                     <i class="fas fa-envelope"></i>
                     <span>Email</span>
                     harivsb103@gmail.com
                 </a>
-                <!-- Phone -->
-                <a href="tel:9344061919" class="contact-item reveal">
+                <a href="tel:9344061919" class="contact-item reveal tilt-card">
                     <i class="fas fa-phone"></i>
                     <span>Phone</span>
                     9344061919
@@ -725,8 +859,9 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
         <p>Mayiladuthurai, Tamilnadu, India</p>
     </footer>
 
-    <!-- Scroll Reveal Script -->
+    <!-- Scripts -->
     <script>
+        // Scroll Reveal Logic
         window.addEventListener('scroll', revealOnScroll);
         window.addEventListener('load', revealOnScroll);
 
@@ -744,6 +879,121 @@ Here is the updated portfolio! I have completely removed the scroll button (the 
                 }
             }
         }
+
+        // 3D Tilt Effect Logic
+        const tiltCards = document.querySelectorAll('.tilt-card');
+
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 15;
+                const rotateY = (centerX - x) / 15; 
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+
+        // 3D Hero Canvas Neural Network Background
+        const canvas = document.getElementById('hero-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 150 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = document.getElementById('hero').offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            const heroRect = document.getElementById('hero').getBoundingClientRect();
+            mouse.x = e.clientX - heroRect.left;
+            mouse.y = e.clientY - heroRect.top;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.z = Math.random() * 2 + 0.5; 
+                this.size = this.z * 1.5;
+                this.speedX = (Math.random() * 0.4 - 0.2) * this.z;
+                this.speedY = (Math.random() * 0.4 - 0.2) * this.z;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < mouse.radius) {
+                    let force = (mouse.radius - dist) / mouse.radius;
+                    this.x -= (dx / dist) * force * 2;
+                    this.y -= (dy / dist) * force * 2;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${this.z * 0.4})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            let numParticles = (canvas.width * canvas.height) / 12000;
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 110) {
+                        let opacity = 1 - (dist / 110);
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.1 * Math.min(particles[a].z, particles[b].z)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            connectParticles();
+            requestAnimationFrame(animateCanvas);
+        }
+
+        initParticles();
+        animateCanvas();
     </script>
 
 </body>
