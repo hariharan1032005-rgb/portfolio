@@ -1,15 +1,13 @@
-
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hariharan V | Aspiring Software Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -19,6 +17,7 @@
             --muted-color: #a0a0a0;
             --card-bg: #111111;
             --border-color: #333333;
+            --blue-accent: #3b82f6;
         }
 
         * {
@@ -109,9 +108,20 @@
         }
 
         .nav-btn:hover {
-            border-color: var(--text-color);
-            background: var(--text-color);
+            border-color: var(--blue-accent);
+            background: var(--blue-accent);
             color: var(--bg-color);
+        }
+
+        /* Global Particle Background Canvas */
+        #hero-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
         }
 
         /* Layout */
@@ -127,6 +137,8 @@
             flex-direction: column;
             justify-content: center;
             border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 1; /* Ensures content stays above the fixed canvas */
         }
 
         .section-title {
@@ -146,74 +158,44 @@
             background-color: var(--text-color);
         }
 
-        /* Hero Section Enhancements */
+        /* Hero Section Layout */
         #hero {
-            padding-top: 0;
-            text-align: center;
-            justify-content: center;
             position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 6rem;
             overflow: hidden;
-            perspective: 1000px;
         }
 
-        #hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .hero-content {
+        .hero-content-wrapper {
             max-width: 800px;
             margin: 0 auto;
-            transform-style: preserve-3d;
+            text-align: center;
             position: relative;
-            z-index: 2;
+            z-index: 10;
+            padding: 0 1.5rem;
         }
 
-        .hero-glow {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translate(-50%, -20%);
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 70%);
-            z-index: 1;
-            pointer-events: none;
-        }
-
+        /* Profile Image */
         .hero-image {
-            width: 250px;
-            height: 250px;
+            width: 180px;
+            height: 180px;
             margin: 0 auto 2.5rem;
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
-            animation: float 6s ease-in-out infinite;
         }
 
         .hero-image::before {
             content: '';
             position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 1px solid var(--border-color);
-            animation: spin 10s linear infinite;
-        }
-        
-        .hero-image::after {
-            content: '';
-            position: absolute;
             width: 110%;
             height: 110%;
             border-radius: 50%;
-            border: 1px dashed rgba(255, 255, 255, 0.1);
+            border: 1px dashed rgba(59, 130, 246, 0.3);
             animation: spin 20s linear infinite reverse;
         }
 
@@ -222,53 +204,107 @@
             height: 100%;
             border-radius: 50%;
             object-fit: contain; 
-            padding: 20px; 
+            padding: 15px; 
             mix-blend-mode: multiply; 
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.05); 
-            border: 2px solid var(--text-color);
+            border: 2px solid var(--blue-accent);
             position: relative;
             z-index: 2;
             background-color: var(--bg-color);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
             image-rendering: -webkit-optimize-contrast;
         }
 
-        .hero-label {
-            font-family: 'Space Grotesk', sans-serif; 
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Floating Icons */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-5deg); }
+        }
+
+        .float-icon {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.6;
+            z-index: 5;
+        }
+        .float-icon-delayed {
+            position: absolute;
+            animation: float-delayed 7s ease-in-out infinite;
+            animation-delay: 1s;
+            opacity: 0.6;
+            z-index: 5;
+        }
+
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            transition: all 0.3s ease;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
             font-size: 0.85rem;
-            color: var(--muted-color);
-            letter-spacing: 6px;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-        }
-
-        .hero-content h1 {
-            font-size: 4.5rem;
-            line-height: 1.1;
-            margin-bottom: 0.5rem;
-            letter-spacing: -2px;
-        }
-
-        .hero-content h2 {
-            font-size: 1.5rem;
-            font-weight: 400;
-            color: var(--text-color);
-            margin-bottom: 0.5rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .hero-subtext {
-            font-size: 0.9rem;
-            color: var(--muted-color);
-            letter-spacing: 1px;
+            font-weight: 500;
             margin-bottom: 2rem;
         }
 
-        .hero-content p.hero-desc {
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--blue-accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #60a5fa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--muted-color);
             max-width: 600px;
             margin: 0 auto 2.5rem;
-            font-size: 1.1rem;
-            color: var(--muted-color);
+            font-weight: 300;
         }
 
         .hero-btns {
@@ -289,6 +325,17 @@
             background: transparent;
             color: var(--text-color);
             font-family: 'Inter', sans-serif;
+            border-radius: 4px;
+        }
+
+        .btn-primary {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--text-color);
         }
 
         .btn-outline:hover {
@@ -296,30 +343,14 @@
             color: var(--bg-color);
         }
 
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-
         /* 3D Tilt Grid Setup */
-        .grid-3-col, .cards-grid, .skills-grid {
+        .grid-3-col, .skills-grid {
             display: grid;
             perspective: 1000px;
         }
 
         .grid-3-col {
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .cards-grid {
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 2rem;
         }
 
@@ -391,6 +422,8 @@
         }
 
         .tag {
+            display: inline-flex;
+            align-items: center;
             background: transparent;
             border: 1px solid var(--border-color);
             padding: 0.4rem 1rem;
@@ -400,22 +433,75 @@
             transform: translateZ(10px);
         }
 
-        .tag:hover {
-            background: var(--text-color);
-            color: var(--bg-color);
+        .tag i {
+            margin-right: 8px;
+            font-size: 1.05em;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
         }
 
-        /* Projects Specifics */
+        /* Tag Hover Background & Border */
+        .tag:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-color);
+            color: var(--text-color);
+        }
+
+        /* Brand Colors for Skill Icons on Hover */
+        .s-java:hover i { color: #f89820; }
+        .s-python:hover i { color: #3776ab; }
+        .s-sql:hover i { color: #e48e00; }
+        .s-oops:hover i { color: #a374ff; }
+        .s-html:hover i { color: #e34f26; }
+        .s-css:hover i { color: #1572b6; }
+        
+        .s-git:hover i { color: #f05032; }
+        .s-github:hover i { color: #ffffff; text-shadow: 0 0 15px rgba(255, 255, 255, 0.6); }
+        .s-vscode:hover i { color: #007acc; }
+        .s-intellij:hover i { color: #ff6b6b; }
+        
+        .s-comm:hover i { color: #25d366; }
+        .s-team:hover i { color: #f1c40f; }
+        .s-prob:hover i { color: #9b59b6; }
+        .s-learner:hover i { color: #1abc9c; }
+
+        /* Projects Horizontal Swipe Layout */
+        .projects-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 2rem;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        .projects-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .projects-scroll::-webkit-scrollbar-track {
+            background: var(--bg-color);
+            border-radius: 4px;
+        }
+        .projects-scroll::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        .projects-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--muted-color);
+        }
+
         .project-card {
             padding: 0;
             overflow: hidden;
+            flex: 0 0 350px;
+            scroll-snap-align: start;
         }
 
         .project-image {
             width: 100%;
             height: 220px; 
             object-fit: cover;
-            object-position: top; 
+            object-position: center; 
             border-bottom: 1px solid var(--border-color);
             transition: transform 0.4s ease, filter 0.4s ease;
             filter: grayscale(100%);
@@ -480,6 +566,25 @@
             font-size: 0.75rem;
         }
 
+        /* Swipe Hint */
+        .swipe-hint {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .swipe-hint i {
+            animation: nudge 1.5s infinite ease-in-out;
+        }
+        @keyframes nudge {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
         .exp-card {
             margin-bottom: 1.5rem;
         }
@@ -511,7 +616,7 @@
         .contact-item {
             border: 1px solid var(--border-color);
             padding: 2.5rem 1rem;
-            transition: all 0.2s ease-out;
+            transition: all 0.2s ease-out, border-color 0.3s ease;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -529,12 +634,23 @@
             font-size: 2rem;
             margin-bottom: 1rem;
             color: var(--text-color);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, color 0.3s ease;
             transform: translateZ(20px);
         }
 
         .contact-item:hover i {
             transform: scale(1.15) translateZ(40px);
+        }
+
+        /* App Brand Colors on Hover */
+        .c-linkedin:hover i { color: #0A66C2; }
+        .c-github:hover i { color: #ffffff; text-shadow: 0 0 15px rgba(255, 255, 255, 0.6); }
+        .c-email:hover i { color: #EA4335; }
+        .c-phone:hover i { color: #34A853; }
+
+        /* Text color stays white on hover */
+        .contact-item:hover {
+            color: var(--text-color);
         }
 
         .contact-item span {
@@ -554,6 +670,21 @@
             border-top: 1px solid var(--border-color);
             font-size: 0.85rem;
             color: var(--muted-color);
+            position: relative;
+            z-index: 1;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .footer-links a {
+            color: var(--muted-color);
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: var(--text-color);
         }
 
         /* Scroll Reveal Animations */
@@ -579,15 +710,21 @@
             .nav-container { gap: 1rem; }
             
             .hero-content h1 { font-size: 3rem; }
-            .hero-content h2 { font-size: 1.2rem; letter-spacing: 1px; }
-            .hero-image { width: 200px; height: 200px; }
-            .hero-glow { width: 300px; height: 300px; }
+            .hero-desc { font-size: 1.1rem; }
+            .hero-image { width: 150px; height: 150px; }
             
             .section-title { font-size: 1.8rem; }
+            
+            .project-card { flex: 0 0 280px; }
+            
+            .float-icon, .float-icon-delayed { display: none; }
         }
     </style>
 </head>
 <body>
+
+    <!-- Global Particle Background Canvas -->
+    <canvas id="hero-bg"></canvas>
 
     <!-- Navbar -->
     <nav>
@@ -607,22 +744,42 @@
 
     <!-- Hero / About -->
     <section id="hero">
-        <!-- 3D Canvas Background -->
-        <canvas id="hero-bg"></canvas>
-        <div class="hero-glow"></div>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-image reveal">
-                    <img src="https://z-cdn-media.chatglm.cn/files/3425abba-940c-48f7-991c-a1c6ce44bb91.png?auth_key=1887374684-a1517c175a5c4955b40e6ebb879cd767-0-bcf6fcde89cb0f449da9ec2600fb3cbb" alt="Hariharan V">
+        <div class="hero-content-wrapper">
+            <!-- Floating Icons -->
+            <div class="float-icon" style="top: 10%; left: 5%;">
+                <div class="icon-circle">💬</div>
+            </div>
+            <div class="float-icon-delayed" style="top: 15%; right: 5%;">
+                <div class="icon-circle">🤖</div>
+            </div>
+            <div class="float-icon-delayed" style="bottom: 25%; left: 8%; animation-delay: 2s;">
+                <div class="icon-circle">⚡</div>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="hero-image reveal active">
+                <img src="https://z-cdn-media.chatglm.cn/files/3425abba-940c-48f7-991c-a1c6ce44bb91.png?auth_key=1887374684-a1517c175a5c4955b40e6ebb879cd767-0-bcf6fcde89cb0f449da9ec2600fb3cbb" alt="Hariharan V">
+            </div>
+
+            <!-- Main Content -->
+            <div class="hero-content reveal active">
+                <div class="hero-badge">
+                    <div class="pulse-dot"></div>
+                    Available for New Opportunities
                 </div>
-                <p class="hero-label reveal">PORTFOLIO</p>
-                <h1 class="reveal">Hariharan V</h1>
-                <h2 class="reveal">Aspiring Software Engineer</h2>
-                <p class="hero-subtext reveal">AI & Data Science Enthusiast</p>
-                <p class="hero-desc reveal">Aspiring Software Engineer with a strong foundation in Java, Object-Oriented Programming, SQL, and web development. Passionate about designing efficient, scalable software solutions and solving real-world problems through technology.</p>
-                <div class="hero-btns reveal">
+
+                <h1>Hi, I'm <span class="gradient-text">Hariharan V</span><br>Aspiring Software Engineer</h1>
+
+                <p class="hero-desc">
+                    Passionate Software Engineer aspiring to turn ideas into impactful digital solutions. Skilled in Java, OOP, SQL, and web development, with a strong focus on writing clean, efficient code and developing scalable applications that solve practical problems.
+                </p>
+
+                <div class="hero-btns">
+                    <!-- Outline by default -->
                     <a href="#projects" class="btn btn-outline">View Projects</a>
-                    <a href="#skills" class="btn btn-outline">Explore Skills</a>
+                    <!-- Added Download Resume Button -->
+                    <a href="https://drive.google.com/file/d/1-QdbMBbz1T8g_lAFVaugcPt3fekfiCew/view?usp=drive_link" target="_blank" class="btn btn-outline">Download Resume</a>
+                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
                 </div>
             </div>
         </div>
@@ -690,52 +847,45 @@
                 <div class="skill-category reveal">
                     <h3>Technical Skills</h3>
                     <div class="skill-tags">
-                        <span class="tag">Java</span>
-                        <span class="tag">Python</span>
-                        <span class="tag">SQL</span>
-                        <span class="tag">OOPs</span>
-                        <span class="tag">HTML</span>
-                        <span class="tag">CSS</span>
+                        <span class="tag s-java"><i class="fa-brands fa-java"></i> Java</span>
+                        <span class="tag s-python"><i class="fa-brands fa-python"></i> Python</span>
+                        <span class="tag s-sql"><i class="fa-solid fa-database"></i> SQL</span>
+                        <span class="tag s-oops"><i class="fa-solid fa-cubes"></i> OOPs</span>
+                        <span class="tag s-html"><i class="fa-brands fa-html5"></i> HTML</span>
+                        <span class="tag s-css"><i class="fa-brands fa-css3-alt"></i> CSS</span>
                     </div>
                 </div>
                 <div class="skill-category reveal">
                     <h3>Tools</h3>
                     <div class="skill-tags">
-                        <span class="tag">Git</span>
-                        <span class="tag">GitHub</span>
-                        <span class="tag">VS Code</span>
-                        <span class="tag">IntelliJ IDEA</span>
+                        <span class="tag s-git"><i class="fa-brands fa-git-alt"></i> Git</span>
+                        <span class="tag s-github"><i class="fa-brands fa-github"></i> GitHub</span>
+                        <span class="tag s-vscode"><i class="fa-solid fa-code"></i> VS Code</span>
+                        <span class="tag s-intellij"><i class="fa-solid fa-laptop-code"></i> IntelliJ IDEA</span>
                     </div>
                 </div>
                 <div class="skill-category reveal">
                     <h3>Soft Skills</h3>
                     <div class="skill-tags">
-                        <span class="tag">Good Communication</span>
-                        <span class="tag">Team Collaboration</span>
-                        <span class="tag">Problem Solving</span>
-                        <span class="tag">Quick Learner</span>
-                    </div>
-                </div>
-                <div class="skill-category reveal">
-                    <h3>Languages Known</h3>
-                    <div class="skill-tags">
-                        <span class="tag">English</span>
-                        <span class="tag">Tamil</span>
+                        <span class="tag s-comm"><i class="fa-solid fa-comments"></i> Good Communication</span>
+                        <span class="tag s-team"><i class="fa-solid fa-users"></i> Team Collaboration</span>
+                        <span class="tag s-prob"><i class="fa-solid fa-puzzle-piece"></i> Problem Solving</span>
+                        <span class="tag s-learner"><i class="fa-solid fa-brain"></i> Quick Learner</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects Section (Horizontal Swipe) -->
     <section id="projects">
         <div class="container">
             <h2 class="section-title reveal">Featured Projects</h2>
-            <div class="cards-grid">
+            <div class="projects-scroll">
                 
                 <!-- Project 1: PhishGuard AI -->
                 <div class="card project-card reveal tilt-card">
-                    <img src="https://z-cdn-media.chatglm.cn/files/d68233f8-7f24-48c7-b5c5-a9115dc6dc24.jpg?auth_key=1887476723-5966629ce5b64ec7b279330276a9000a-0-75c96a118fbc829323a5a693950d8f8b" alt="PhishGuard AI Threat Scanner Interface" class="project-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/d060f7f7-0f6a-476a-8ab8-04e4306b4ea1.jpg?auth_key=1887561558-28860b64ef4542aa862aa3337b724097-0-45e6542e5d5a95237860d3804a562806" alt="Cybersecurity and Data Protection" class="project-image">
                     <div class="project-content">
                         <span class="date">AI / Machine Learning</span>
                         <h3>PhishGuard AI</h3>
@@ -752,7 +902,7 @@
 
                 <!-- Project 2: EcoBazaar -->
                 <div class="card project-card reveal tilt-card">
-                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=600&auto=format&fit=crop" alt="E-commerce Shopping Cart Website Interface" class="project-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/95af1542-5750-4100-8249-a52fe2517a6b.png?auth_key=1887561558-542ade9ac7d34dcc8d538bc8fd01ecfd-0-468290c81221d2b7223ce5141fc9b4e6" alt="Eco-friendly Carbon Footprint Concept" class="project-image">
                     <div class="project-content">
                         <span class="date">Full-Stack / Java</span>
                         <h3>EcoBazaar</h3>
@@ -769,7 +919,7 @@
 
                 <!-- Project 3: FoodBridge AI -->
                 <div class="card project-card reveal tilt-card">
-                    <img src="https://images.unsplash.com/photo-1593113646773-028c64a8f1b8?q=80&w=600&auto=format&fit=crop" alt="Packed Grocery Bags for Food Donation" class="project-image">
+                    <img src="https://z-cdn-media.chatglm.cn/files/39d5a5dc-73e0-4f61-981a-570cd55f4b43.jpeg?auth_key=1887594521-33026a8215f54fe3a1d800f6144b997f-0-45460d6d696b8ed22594d5b89daddb06" alt="Food Donations into Boxes" class="project-image">
                     <div class="project-content">
                         <span class="date">AI / Multi-Agent System</span>
                         <h3>FoodBridge AI</h3>
@@ -784,6 +934,10 @@
                     </div>
                 </div>
 
+            </div>
+            <!-- Swipe Hint -->
+            <div class="swipe-hint reveal active">
+                <i class="fa-solid fa-arrow-right-long"></i> Swipe to explore more projects
             </div>
         </div>
     </section>
@@ -828,22 +982,22 @@
             <p class="reveal contact-intro">Interested in collaboration or have an opportunity? Feel free to reach out through any of the channels below.</p>
             
             <div class="contact-info">
-                <a href="https://linkedin.com/in/hari103" target="_blank" class="contact-item reveal tilt-card">
+                <a href="https://linkedin.com/in/hari103" target="_blank" class="contact-item reveal tilt-card c-linkedin">
                     <i class="fab fa-linkedin"></i>
                     <span>LinkedIn</span>
                     linkedin.com/in/hari103
                 </a>
-                <a href="https://github.com/hariharan1032005-rgb" target="_blank" class="contact-item reveal tilt-card">
+                <a href="https://github.com/hariharan1032005-rgb" target="_blank" class="contact-item reveal tilt-card c-github">
                     <i class="fab fa-github"></i>
                     <span>GitHub</span>
                     hariharan1032005-rgb
                 </a>
-                <a href="mailto:harivsb103@gmail.com" class="contact-item reveal tilt-card">
+                <a href="mailto:harivsb103@gmail.com" class="contact-item reveal tilt-card c-email">
                     <i class="fas fa-envelope"></i>
                     <span>Email</span>
                     harivsb103@gmail.com
                 </a>
-                <a href="tel:9344061919" class="contact-item reveal tilt-card">
+                <a href="tel:9344061919" class="contact-item reveal tilt-card c-phone">
                     <i class="fas fa-phone"></i>
                     <span>Phone</span>
                     9344061919
@@ -855,6 +1009,11 @@
     <footer>
         <p>© 2024 Hariharan V. Designed & Built with precision.</p>
         <p>Mayiladuthurai, Tamilnadu, India</p>
+        <div class="footer-links">
+            <a href="https://linkedin.com/in/hari103" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/hariharan1032005-rgb" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="mailto:harivsb103@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+        </div>
     </footer>
 
     <!-- Scripts -->
@@ -901,99 +1060,96 @@
             });
         });
 
-        // 3D Hero Canvas Neural Network Background
+        // Global Blue Connecting Particle Canvas
         const canvas = document.getElementById('hero-bg');
         const ctx = canvas.getContext('2d');
+        let width, height;
         let particles = [];
-        let mouse = { x: null, y: null, radius: 150 };
+        let mouseX = 0, mouseY = 0;
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = document.getElementById('hero').offsetHeight;
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
         }
-        resizeCanvas();
-        window.addEventListener('resize', () => {
-            resizeCanvas();
-            initParticles();
-        });
 
-        window.addEventListener('mousemove', (e) => {
-            const heroRect = document.getElementById('hero').getBoundingClientRect();
-            mouse.x = e.clientX - heroRect.left;
-            mouse.y = e.clientY - heroRect.top;
-        });
+        window.addEventListener('resize', resize);
+        resize();
 
         class Particle {
             constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.z = Math.random() * 2 + 0.5; 
-                this.size = this.z * 1.5;
-                this.speedX = (Math.random() * 0.4 - 0.2) * this.z;
-                this.speedY = (Math.random() * 0.4 - 0.2) * this.z;
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.5 ? 'rgba(59, 130, 246, 0.8)' : 'rgba(147, 197, 253, 0.8)';
             }
+
             update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
+                this.x += this.vx;
+                this.y += this.vy;
 
-                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                // Mouse interaction
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-                let dx = mouse.x - this.x;
-                let dy = mouse.y - this.y;
-                let dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < mouse.radius) {
-                    let force = (mouse.radius - dist) / mouse.radius;
-                    this.x -= (dx / dist) * force * 2;
-                    this.y -= (dy / dist) * force * 2;
+                if (distance < 100) {
+                    const force = (100 - distance) / 100;
+                    this.vx -= (dx / distance) * force * 0.02;
+                    this.vy -= (dy / distance) * force * 0.02;
                 }
+
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
             }
+
             draw() {
+                ctx.fillStyle = this.color;
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255, 255, 255, ${this.z * 0.4})`;
                 ctx.fill();
             }
         }
 
-        function initParticles() {
-            particles = [];
-            let numParticles = (canvas.width * canvas.height) / 12000;
-            for (let i = 0; i < numParticles; i++) {
-                particles.push(new Particle());
-            }
+        // Create particles
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
         }
 
-        function connectParticles() {
-            for (let a = 0; a < particles.length; a++) {
-                for (let b = a + 1; b < particles.length; b++) {
-                    let dx = particles[a].x - particles[b].x;
-                    let dy = particles[a].y - particles[b].y;
-                    let dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 110) {
-                        let opacity = 1 - (dist / 110);
-                        ctx.strokeStyle = `rgba(255, 255, 255, ${opacity * 0.1 * Math.min(particles[a].z, particles[b].z)})`;
-                        ctx.lineWidth = 0.5;
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach((p, i) => {
+                p.update();
+                p.draw();
+
+                // Connect nearby particles
+                particles.slice(i + 1).forEach(p2 => {
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 150) {
+                        ctx.strokeStyle = `rgba(59, 130, 246, ${0.4 * (1 - dist / 150)})`;
+                        ctx.lineWidth = 1.5;
                         ctx.beginPath();
-                        ctx.moveTo(particles[a].x, particles[a].y);
-                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
                         ctx.stroke();
                     }
-                }
-            }
-        }
+                });
+            });
 
-        function animateCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => { p.update(); p.draw(); });
-            connectParticles();
-            requestAnimationFrame(animateCanvas);
+            requestAnimationFrame(animateParticles);
         }
-
-        initParticles();
-        animateCanvas();
+        animateParticles();
     </script>
 
 </body>
 </html>
-```
