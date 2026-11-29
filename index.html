@@ -1,15 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hariharan V | Aspiring Software Engineer</title>
+
+    <title>Hariharan V | Java Developer | Software Engineer Portfolio</title>
+    <meta name="description" content="Explore the portfolio of Hariharan V, an Artificial Intelligence and Data Science student at V.S.B Engineering College, skilled in Java, SQL, object-oriented programming and software development. Discover projects, internships and certifications." />
+    <meta name="author" content="Hariharan V" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://hariharan1032005-rgb.github.io/portfolio/" />
+
+    <!-- Social sharing / Open Graph -->
+    <meta property="og:title" content="Hariharan V | Software Developer Portfolio" />
+    <meta property="og:description" content="Explore Hariharan V's software development projects, technical skills, education, internships and achievements." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hariharan1032005-rgb.github.io/portfolio/" />
+    <meta property="og:site_name" content="Hariharan V Portfolio" />
+
+    <!-- Twitter / X sharing -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Hariharan V | Software Developer Portfolio" />
+    <meta name="twitter:description" content="Java, SQL and software development projects by Hariharan V." />
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
         :root {
             --bg-color: #000000;
@@ -138,7 +160,7 @@
             justify-content: center;
             border-bottom: 1px solid var(--border-color);
             position: relative;
-            z-index: 1; /* Ensures content stays above the fixed canvas */
+            z-index: 1;
         }
 
         .section-title {
@@ -203,9 +225,9 @@
             width: 100%;
             height: 100%;
             border-radius: 50%;
-            object-fit: contain; 
-            padding: 15px; 
-            mix-blend-mode: multiply; 
+            object-fit: contain;
+            padding: 15px;
+            mix-blend-mode: multiply;
             border: 2px solid var(--blue-accent);
             position: relative;
             z-index: 2;
@@ -224,6 +246,7 @@
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-20px) rotate(5deg); }
         }
+
         @keyframes float-delayed {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-15px) rotate(-5deg); }
@@ -235,6 +258,7 @@
             opacity: 0.6;
             z-index: 5;
         }
+
         .float-icon-delayed {
             position: absolute;
             animation: float-delayed 7s ease-in-out infinite;
@@ -256,7 +280,7 @@
             font-size: 28px;
             transition: all 0.3s ease;
         }
-        
+
         .hero-badge {
             display: inline-flex;
             align-items: center;
@@ -453,12 +477,12 @@
         .s-oops:hover i { color: #a374ff; }
         .s-html:hover i { color: #e34f26; }
         .s-css:hover i { color: #1572b6; }
-        
+
         .s-git:hover i { color: #f05032; }
         .s-github:hover i { color: #ffffff; text-shadow: 0 0 15px rgba(255, 255, 255, 0.6); }
         .s-vscode:hover i { color: #007acc; }
         .s-intellij:hover i { color: #ff6b6b; }
-        
+
         .s-comm:hover i { color: #25d366; }
         .s-team:hover i { color: #f1c40f; }
         .s-prob:hover i { color: #9b59b6; }
@@ -478,14 +502,17 @@
         .projects-scroll::-webkit-scrollbar {
             height: 8px;
         }
+
         .projects-scroll::-webkit-scrollbar-track {
             background: var(--bg-color);
             border-radius: 4px;
         }
+
         .projects-scroll::-webkit-scrollbar-thumb {
             background: var(--border-color);
             border-radius: 4px;
         }
+
         .projects-scroll::-webkit-scrollbar-thumb:hover {
             background: var(--muted-color);
         }
@@ -499,9 +526,9 @@
 
         .project-image {
             width: 100%;
-            height: 220px; 
+            height: 220px;
             object-fit: cover;
-            object-position: center; 
+            object-position: center;
             border-bottom: 1px solid var(--border-color);
             transition: transform 0.4s ease, filter 0.4s ease;
             filter: grayscale(100%);
@@ -577,9 +604,11 @@
             justify-content: center;
             gap: 0.5rem;
         }
+
         .swipe-hint i {
             animation: nudge 1.5s infinite ease-in-out;
         }
+
         @keyframes nudge {
             0%, 100% { transform: translateX(0); }
             50% { transform: translateX(10px); }
@@ -648,7 +677,6 @@
         .c-email:hover i { color: #EA4335; }
         .c-phone:hover i { color: #34A853; }
 
-        /* Text color stays white on hover */
         .contact-item:hover {
             color: var(--text-color);
         }
@@ -673,16 +701,19 @@
             position: relative;
             z-index: 1;
         }
+
         .footer-links {
             display: flex;
             justify-content: center;
             gap: 2rem;
             margin-top: 1.5rem;
         }
+
         .footer-links a {
             color: var(--muted-color);
             transition: color 0.3s ease;
         }
+
         .footer-links a:hover {
             color: var(--text-color);
         }
@@ -693,6 +724,7 @@
             transform: translateY(40px);
             transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
         }
+
         .reveal.active {
             opacity: 1;
             transform: translateY(0);
@@ -706,21 +738,22 @@
         }
 
         @media (max-width: 768px) {
-            .nav-links { display: none; } 
+            .nav-links { display: none; }
             .nav-container { gap: 1rem; }
-            
+
             .hero-content h1 { font-size: 3rem; }
             .hero-desc { font-size: 1.1rem; }
             .hero-image { width: 150px; height: 150px; }
-            
+
             .section-title { font-size: 1.8rem; }
-            
+
             .project-card { flex: 0 0 280px; }
-            
+
             .float-icon, .float-icon-delayed { display: none; }
         }
     </style>
 </head>
+    
 <body>
 
     <!-- Global Particle Background Canvas -->
@@ -745,13 +778,16 @@
     <!-- Hero / About -->
     <section id="hero">
         <div class="hero-content-wrapper">
+
             <!-- Floating Icons -->
             <div class="float-icon" style="top: 10%; left: 5%;">
                 <div class="icon-circle">💬</div>
             </div>
+
             <div class="float-icon-delayed" style="top: 15%; right: 5%;">
                 <div class="icon-circle">🤖</div>
             </div>
+
             <div class="float-icon-delayed" style="bottom: 25%; left: 8%; animation-delay: 2s;">
                 <div class="icon-circle">⚡</div>
             </div>
@@ -768,17 +804,22 @@
                     Available for New Opportunities
                 </div>
 
-                <h1>Hi, I'm <span class="gradient-text">Hariharan V</span><br>Aspiring Software Engineer</h1>
+                <h1>
+                    Hi, I'm <span class="gradient-text">Hariharan V</span>
+                    <br>Aspiring Software Engineer
+                </h1>
 
                 <p class="hero-desc">
                     Passionate Software Engineer aspiring to turn ideas into impactful digital solutions. Skilled in Java, OOP, SQL, and web development, with a strong focus on writing clean, efficient code and developing scalable applications that solve practical problems.
                 </p>
 
                 <div class="hero-btns">
-                    <!-- Outline by default -->
                     <a href="#projects" class="btn btn-outline">View Projects</a>
-                    <!-- Added Download Resume Button -->
-                    <a href="https://drive.google.com/file/d/1-QdbMBbz1T8g_lAFVaugcPt3fekfiCew/view?usp=drive_link" target="_blank" class="btn btn-outline">Download Resume</a>
+
+                    <a href="https://drive.google.com/file/d/1-QdbMBbz1T8g_lAFVaugcPt3fekfiCew/view?usp=drive_link" target="_blank" class="btn btn-outline">
+                        Download Resume
+                    </a>
+
                     <a href="#contact" class="btn btn-outline">Get in Touch</a>
                 </div>
             </div>
@@ -789,25 +830,30 @@
     <section id="education">
         <div class="container">
             <h2 class="section-title reveal">Education</h2>
+
             <div class="grid-3-col">
+
                 <div class="card reveal tilt-card">
                     <span class="date">2023 – 2027</span>
                     <h3>B.Tech – AI & Data Science</h3>
                     <p>V.S.B Engineering College, Karur</p>
-                    <p class="score">CGPA: 8.62</p>
+                    <p class="score">CGPA: 8.63</p>
                 </div>
+
                 <div class="card reveal tilt-card">
                     <span class="date">2022</span>
                     <h3>HSC</h3>
                     <p>Royal Matric Hr Sec School, Mayiladuthurai</p>
                     <p class="score">Score: 83.5%</p>
                 </div>
+
                 <div class="card reveal tilt-card">
                     <span class="date">2020</span>
                     <h3>SSLC</h3>
                     <p>Royal Matric Hr Sec School, Mayiladuthurai</p>
                     <p class="score">Score: 78.4%</p>
                 </div>
+
             </div>
         </div>
     </section>
@@ -816,25 +862,30 @@
     <section id="certifications">
         <div class="container">
             <h2 class="section-title reveal">Certifications</h2>
+
             <div class="grid-3-col">
+
                 <div class="card reveal tilt-card">
                     <span class="date">Certification</span>
                     <h3>Programming in Java</h3>
                     <p>NPTEL (IIT Kharagpur)</p>
-                    <p class="score">Score: 92%</p>
+                    <p class="score">Score: 94%</p>
                 </div>
+
                 <div class="card reveal tilt-card">
                     <span class="date">Certification (Gold)</span>
                     <h3>IoT & Digital Transformation</h3>
                     <p>NASSCOM</p>
                     <p class="score">Score: 91%</p>
                 </div>
+
                 <div class="card reveal tilt-card">
                     <span class="date">Certification</span>
                     <h3>Java Foundation</h3>
                     <p>Infosys Springboard</p>
                     <p class="score">Completed</p>
                 </div>
+
             </div>
         </div>
     </section>
@@ -843,7 +894,9 @@
     <section id="skills">
         <div class="container">
             <h2 class="section-title reveal">Skills and Technology</h2>
+
             <div class="skills-grid">
+
                 <div class="skill-category reveal">
                     <h3>Technical Skills</h3>
                     <div class="skill-tags">
@@ -855,6 +908,7 @@
                         <span class="tag s-css"><i class="fa-brands fa-css3-alt"></i> CSS</span>
                     </div>
                 </div>
+
                 <div class="skill-category reveal">
                     <h3>Tools</h3>
                     <div class="skill-tags">
@@ -864,6 +918,7 @@
                         <span class="tag s-intellij"><i class="fa-solid fa-laptop-code"></i> IntelliJ IDEA</span>
                     </div>
                 </div>
+
                 <div class="skill-category reveal">
                     <h3>Soft Skills</h3>
                     <div class="skill-tags">
@@ -873,29 +928,36 @@
                         <span class="tag s-learner"><i class="fa-solid fa-brain"></i> Quick Learner</span>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Projects Section (Horizontal Swipe) -->
+    <!-- Projects Section -->
     <section id="projects">
         <div class="container">
             <h2 class="section-title reveal">Featured Projects</h2>
+
             <div class="projects-scroll">
-                
+
                 <!-- Project 1: PhishGuard AI -->
                 <div class="card project-card reveal tilt-card">
                     <img src="https://z-cdn-media.chatglm.cn/files/d060f7f7-0f6a-476a-8ab8-04e4306b4ea1.jpg?auth_key=1887561558-28860b64ef4542aa862aa3337b724097-0-45e6542e5d5a95237860d3804a562806" alt="Cybersecurity and Data Protection" class="project-image">
+
                     <div class="project-content">
                         <span class="date">AI / Machine Learning</span>
                         <h3>PhishGuard AI</h3>
                         <p class="subtitle">Advanced Phishing Detection System</p>
+
                         <ul>
                             <li>Developed an AI-driven system to detect and prevent phishing attacks by analyzing URLs and email content in real-time.</li>
                             <li>Implemented ML algorithms in Python to classify malicious links with high accuracy.</li>
                         </ul>
+
                         <div class="project-links">
-                            <a href="https://github.com/hariharan1032005-rgb/phishguard-ai" target="_blank" class="btn btn-outline">View Code</a>
+                            <a href="https://github.com/hariharan1032005-rgb/phishguard-ai" target="_blank" class="btn btn-outline">
+                                View Code
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -903,16 +965,21 @@
                 <!-- Project 2: EcoBazaar -->
                 <div class="card project-card reveal tilt-card">
                     <img src="https://z-cdn-media.chatglm.cn/files/95af1542-5750-4100-8249-a52fe2517a6b.png?auth_key=1887561558-542ade9ac7d34dcc8d538bc8fd01ecfd-0-468290c81221d2b7223ce5141fc9b4e6" alt="Eco-friendly Carbon Footprint Concept" class="project-image">
+
                     <div class="project-content">
                         <span class="date">Full-Stack / Java</span>
                         <h3>EcoBazaar</h3>
                         <p class="subtitle">Carbon Footprint Aware Shopping Assistant</p>
+
                         <ul>
                             <li>Built a full-stack shopping assistant in Java, HTML, and CSS that scores products by carbon footprint.</li>
                             <li>Designed the scoring engine using OOP principles to rank products by manufacturing and transport data.</li>
                         </ul>
+
                         <div class="project-links">
-                            <a href="https://github.com/hariharan1032005-rgb/Ecobazaar" target="_blank" class="btn btn-outline">View Code</a>
+                            <a href="https://github.com/hariharan1032005-rgb/Ecobazaar" target="_blank" class="btn btn-outline">
+                                View Code
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -920,41 +987,49 @@
                 <!-- Project 3: FoodBridge AI -->
                 <div class="card project-card reveal tilt-card">
                     <img src="https://z-cdn-media.chatglm.cn/files/39d5a5dc-73e0-4f61-981a-570cd55f4b43.jpeg?auth_key=1887594521-33026a8215f54fe3a1d800f6144b997f-0-45460d6d696b8ed22594d5b89daddb06" alt="Food Donations into Boxes" class="project-image">
+
                     <div class="project-content">
                         <span class="date">AI / Multi-Agent System</span>
                         <h3>FoodBridge AI</h3>
                         <p class="subtitle">Food Waste Redistribution Platform</p>
+
                         <ul>
                             <li>Built a multi-agent platform connecting food donors with NGOs to reduce food wastage in real time.</li>
                             <li>Designed autonomous AI agents for donor-receiver matching and exposed RESTful APIs.</li>
                         </ul>
+
                         <div class="project-links">
-                            <a href="https://github.com/hariharan1032005-rgb/foodbridge-ai" target="_blank" class="btn btn-outline">View Code</a>
+                            <a href="https://github.com/hariharan1032005-rgb/foodbridge-ai" target="_blank" class="btn btn-outline">
+                                View Code
+                            </a>
                         </div>
                     </div>
                 </div>
 
             </div>
-            <!-- Swipe Hint -->
+
             <div class="swipe-hint reveal active">
-                <i class="fa-solid fa-arrow-right-long"></i> Swipe to explore more projects
+                <i class="fa-solid fa-arrow-right-long"></i>
+                Swipe to explore more projects
             </div>
         </div>
     </section>
-
+    
     <!-- Experience / Internships -->
     <section id="experience">
         <div class="container">
             <h2 class="section-title reveal">Internships</h2>
-            
+
             <div class="exp-card reveal tilt-card">
                 <span class="date">Dec 2025 – Feb 2026</span>
                 <h3>Infosys Springboard Virtual Internship 6.0</h3>
+
                 <ul style="list-style: none; margin-top: 1rem;">
                     <li style="position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; color: #d0d0d0;">
                         <span style="position: absolute; left: 0; color: var(--text-color);">▹</span>
                         Built EcoBazaar, a carbon footprint-aware shopping assistant, using OOPs, HTML, and CSS as the primary internship deliverable.
                     </li>
+
                     <li style="position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; color: #d0d0d0;">
                         <span style="position: absolute; left: 0; color: var(--text-color);">▹</span>
                         Received an award certificate for excellent performance and technical contribution during the internship.
@@ -965,6 +1040,7 @@
             <div class="exp-card reveal tilt-card">
                 <span class="date">May 2024 – June 2024</span>
                 <h3>Web Development Intern – Appin Technology, Coimbatore</h3>
+
                 <ul style="list-style: none; margin-top: 1rem;">
                     <li style="position: relative; padding-left: 1.5rem; margin-bottom: 0.8rem; color: #d0d0d0;">
                         <span style="position: absolute; left: 0; color: var(--text-color);">▹</span>
@@ -979,51 +1055,71 @@
     <section id="contact">
         <div class="container">
             <h2 class="section-title reveal">Let's Connect</h2>
-            <p class="reveal contact-intro">Interested in collaboration or have an opportunity? Feel free to reach out through any of the channels below.</p>
-            
+
+            <p class="reveal contact-intro">
+                Interested in collaboration or have an opportunity? Feel free to reach out through any of the channels below.
+            </p>
+
             <div class="contact-info">
+
                 <a href="https://linkedin.com/in/hari103" target="_blank" class="contact-item reveal tilt-card c-linkedin">
                     <i class="fab fa-linkedin"></i>
                     <span>LinkedIn</span>
                     linkedin.com/in/hari103
                 </a>
+
                 <a href="https://github.com/hariharan1032005-rgb" target="_blank" class="contact-item reveal tilt-card c-github">
                     <i class="fab fa-github"></i>
                     <span>GitHub</span>
                     hariharan1032005-rgb
                 </a>
+
                 <a href="mailto:harivsb103@gmail.com" class="contact-item reveal tilt-card c-email">
                     <i class="fas fa-envelope"></i>
                     <span>Email</span>
                     harivsb103@gmail.com
                 </a>
+
                 <a href="tel:9344061919" class="contact-item reveal tilt-card c-phone">
                     <i class="fas fa-phone"></i>
                     <span>Phone</span>
                     9344061919
                 </a>
+
             </div>
         </div>
     </section>
 
+    <!-- Footer -->
     <footer>
         <p>© 2024 Hariharan V. Designed & Built with precision.</p>
         <p>Mayiladuthurai, Tamilnadu, India</p>
+
         <div class="footer-links">
-            <a href="https://linkedin.com/in/hari103" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <a href="https://github.com/hariharan1032005-rgb" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-            <a href="mailto:harivsb103@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+            <a href="https://linkedin.com/in/hari103" target="_blank">
+                <i class="fab fa-linkedin"></i> LinkedIn
+            </a>
+
+            <a href="https://github.com/hariharan1032005-rgb" target="_blank">
+                <i class="fab fa-github"></i> GitHub
+            </a>
+
+            <a href="mailto:harivsb103@gmail.com">
+                <i class="fas fa-envelope"></i> Email
+            </a>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script>
+
         // Scroll Reveal Logic
         window.addEventListener('scroll', revealOnScroll);
         window.addEventListener('load', revealOnScroll);
 
         function revealOnScroll() {
             const reveals = document.querySelectorAll('.reveal');
+
             for (let i = 0; i < reveals.length; i++) {
                 const windowHeight = window.innerHeight;
                 const elementTop = reveals[i].getBoundingClientRect().top;
@@ -1041,28 +1137,34 @@
         const tiltCards = document.querySelectorAll('.tilt-card');
 
         tiltCards.forEach(card => {
+
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
+
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
-                
+
                 const centerX = rect.width / 2;
                 const centerY = rect.height / 2;
-                
+
                 const rotateX = (y - centerY) / 15;
-                const rotateY = (centerX - x) / 15; 
-                
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                const rotateY = (centerX - x) / 15;
+
+                card.style.transform =
+                    `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
             });
 
             card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+                card.style.transform =
+                    'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
             });
+
         });
 
         // Global Blue Connecting Particle Canvas
         const canvas = document.getElementById('hero-bg');
         const ctx = canvas.getContext('2d');
+
         let width, height;
         let particles = [];
         let mouseX = 0, mouseY = 0;
@@ -1076,13 +1178,19 @@
         resize();
 
         class Particle {
+
             constructor() {
                 this.x = Math.random() * width;
                 this.y = Math.random() * height;
+
                 this.vx = (Math.random() - 0.5) * 0.5;
                 this.vy = (Math.random() - 0.5) * 0.5;
+
                 this.size = Math.random() * 2 + 1;
-                this.color = Math.random() > 0.5 ? 'rgba(59, 130, 246, 0.8)' : 'rgba(147, 197, 253, 0.8)';
+
+                this.color = Math.random() > 0.5
+                    ? 'rgba(59, 130, 246, 0.8)'
+                    : 'rgba(147, 197, 253, 0.8)';
             }
 
             update() {
@@ -1094,14 +1202,20 @@
                 const dy = mouseY - this.y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
 
-                if (distance < 100) {
+                if (distance < 100 && distance > 0) {
                     const force = (100 - distance) / 100;
+
                     this.vx -= (dx / distance) * force * 0.02;
                     this.vy -= (dy / distance) * force * 0.02;
                 }
 
-                if (this.x < 0 || this.x > width) this.vx *= -1;
-                if (this.y < 0 || this.y > height) this.vy *= -1;
+                if (this.x < 0 || this.x > width) {
+                    this.vx *= -1;
+                }
+
+                if (this.y < 0 || this.y > height) {
+                    this.vy *= -1;
+                }
             }
 
             draw() {
@@ -1123,33 +1237,45 @@
         });
 
         function animateParticles() {
+
             ctx.clearRect(0, 0, width, height);
 
             particles.forEach((p, i) => {
+
                 p.update();
                 p.draw();
 
                 // Connect nearby particles
                 particles.slice(i + 1).forEach(p2 => {
+
                     const dx = p.x - p2.x;
                     const dy = p.y - p2.y;
                     const dist = Math.sqrt(dx * dx + dy * dy);
 
                     if (dist < 150) {
-                        ctx.strokeStyle = `rgba(59, 130, 246, ${0.4 * (1 - dist / 150)})`;
+
+                        ctx.strokeStyle =
+                            `rgba(59, 130, 246, ${0.4 * (1 - dist / 150)})`;
+
                         ctx.lineWidth = 1.5;
                         ctx.beginPath();
                         ctx.moveTo(p.x, p.y);
                         ctx.lineTo(p2.x, p2.y);
                         ctx.stroke();
                     }
+
                 });
+
             });
 
             requestAnimationFrame(animateParticles);
         }
+
         animateParticles();
+
     </script>
 
 </body>
 </html>
+
+
